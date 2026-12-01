@@ -1,0 +1,28 @@
+{%- comment -%}
+  Native Shopify Free Shipping Progress Bar (Zero Apps, Zero CLS)
+  Author: Muhammad Bilal Shakeel (Goofy Developer) — https://buildwithgoofy.com
+{%- endcomment -%}
+
+{%- assign threshold = threshold_cents | default: 7500 -%}
+{%- assign remaining = threshold | minus: cart.total_price -%}
+{%- assign pct = cart.total_price | times: 100 | divided_by: threshold | at_most: 100 -%}
+
+<div class="bwg-fsb" role="status" aria-live="polite">
+  <p class="bwg-fsb__msg">
+    {%- if remaining > 0 -%}
+      Add <strong>{{ remaining | money }}</strong> more to unlock <strong>FREE Shipping</strong>
+    {%- else -%}
+      Congrats! You unlocked <strong>FREE Shipping</strong>
+    {%- endif -%}
+  </p>
+  <div class="bwg-fsb__track">
+    <div class="bwg-fsb__fill" style="width: {{ pct }}%;"></div>
+  </div>
+</div>
+
+<style>
+  .bwg-fsb { padding: 10px 14px; background: #f8f8f9; border: 1px solid rgba(0,0,0,.08); border-radius: 10px; font-size: 13px; }
+  .bwg-fsb__msg { margin: 0 0 8px; }
+  .bwg-fsb__track { height: 6px; background: #e4e4e7; border-radius: 99px; overflow: hidden; }
+  .bwg-fsb__fill { height: 100%; background: #111; transition: width .3s ease; }
+</style>
